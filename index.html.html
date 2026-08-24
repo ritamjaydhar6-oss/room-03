@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Room 03 — Ritam • Dipanjan • Sai</title>
+
+<style>
+:root{
+  --bg:#0b1020;
+  --card:#121a2f;
+  --card2:#18223b;
+  --text:#eef2ff;
+  --muted:#9aa7c7;
+  --accent:#7c5cff;
+  --accent2:#19d3ae;
+  --danger:#ff5c7a;
+  --line:#283554;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  background:
+    radial-gradient(circle at 20% 0%,#26325f 0,#0b1020 40%);
+  color:var(--text);
+}
+
+/* HEADER */
+
+header{
+  padding:34px 20px 22px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.badge{
+  display:inline-block;
+  background:#7c5cff22;
+  color:#b9adff;
+  border:1px solid #7c5cff66;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:13px;
+}
+
+h1{
+  font-size:clamp(38px,7vw,72px);
+  line-height:.95;
+  margin:16px 0 10px;
+  letter-spacing:-3px;
+}
+
+.subtitle{
+  color:var(--muted);
+  max-width:680px;
+  font-size:17px;
+}
+
+/* NAVIGATION */
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#0b1020dd;
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+
+.navin{
+  max-width:1100px;
+  margin:auto;
+  padding:10px 20px;
+  display:flex;
+  gap:8px;
+  overflow:auto;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+  color:var(--text);
+  background:var(--card2);
+  padding:10px 14px;
+  border-radius:12px;
+  font-weight:700;
+  transition:.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  background:#222e4d;
+}
+
+/* MAIN */
+
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:26px 20px 70px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:16px;
+}
+
+.card{
+  background:#121a2fee;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 16px 45px #0003;
+}
+
+.wide{
+  grid-column:span 8;
+}
+
+.side{
+  grid-column:span 4;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+h2{
+  margin:0 0 8px;
+  font-size:24px;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+/* HERO */
+
+.hero2{
+  margin-top:18px;
+  padding:28px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:
+    linear-gradient(135deg,#7c5cff22,#19d3ae18);
+  overflow:hidden;
+  position:relative;
+}
+
+.hero2 h2{
+  font-size:clamp(28px,5vw,46px);
+  margin:0 0 8px;
+}
+
+.glow{
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  50%{
+    text-shadow:0 0 25px #7c5cff;
+  }
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.stat{
+  background:#0d1427cc;
+  border:1px solid var(--line);
+  padding:15px;
+  border-radius:15px;
+}
+
+.stat b{
+  font-size:24px;
+  display:block;
+}
+
+.stat small{
+  color:var(--muted);
+}
+
+/* MEMBERS */
+
+.members{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:18px;
+}
+
+.member{
+  padding:16px;
+  border-radius:16px;
+  background:var(--card2);
+  border:1px solid var(--line);
+  text-align:center;
+}
+
+.avatar{
+  font-size:35px;
+}
+
+.name{
+  font-weight:800;
+  margin-top:5px;
+}
+
+.role{
+  font-size:12px;
+  color:var(--muted);
+}
+
+/* CLEANLINESS */
+
+.score{
+  font-size:54px;
+  font-weight:900;
+  color:var(--accent2);
+  margin:10px 0;
+}
+
+.meter{
+  height:10px;
+  background:#27324f;
+  border-radius:99px;
+  overflow:hidden;
+  margin-bottom:15px;
+}
+
+.meter span{
+  display:block;
+  height:100%;
+  width:23%;
+  background:
+    linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:99px;
+  transition:.5s;
+}
+
+/* LIST */
+
+.list{
+  display:grid;
+  gap:9px;
+  margin-top:15px;
+}
+
+.item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px;
+  background:var(--card2);
+  border-radius:12px;
+}
+
+.item input{
+  accent-color:var(--accent);
+  width:18px;
+  height:18px;
+}
+
+.item.done{
+  text-decoration:line-through;
+  opacity:.5;
+}
+
+/* FUN ZONE */
+
+.fun{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.fun button{
+  min-height:76px;
+  text-align:left;
+}
+
+.emoji{
+  font-size:25px;
+  display:block;
+}
+
+/* QUOTE */
+
+.quote{
+  font-size:20px;
+  font-weight:700;
+  line-height:1.35;
+  padding:20px;
+  background:
+    linear-gradient(135deg,#7c5cff22,#19d3ae15);
+  border-radius:16px;
+}
+
+/* FORMS */
+
+textarea{
+  width:100%;
+  min-height:110px;
+  resize:vertical;
+  background:#0d1427;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px;
+  font:inherit;
+}
+
+input,
+select{
+  font:inherit;
+}
+
+.row{
+  display:flex;
+  gap:9px;
+  margin-top:10px;
+}
+
+.row button{
+  background:var(--accent);
+}
+
+/* LEADERBOARD */
+
+.leader{
+  display:grid;
+  gap:10px;
+}
+
+.person{
+  display:grid;
+  grid-template-columns:90px 1fr 45px;
+  align-items:center;
+  gap:12px;
+  background:var(--card2);
+  padding:11px;
+  border-radius:13px;
+}
+
+.bar{
+  height:9px;
+  background:#27324f;
+  border-radius:9px;
+  overflow:hidden;
+}
+
+.bar span{
+  display:block;
+  height:100%;
+  background:
+    linear-gradient(90deg,var(--accent),var(--accent2));
+}
+
+/* EXPENSES */
+
+.expenses{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.expense-box{
+  background:var(--card2);
+  padding:14px;
+  border-radius:14px;
+}
+
+.expense-box input,
+.expense-box select{
+  width:100%;
+  padding:10px;
+  margin-top:7px;
+  background:#0d1427;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+
+/* PHOTOS */
+
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.photo{
+  height:150px;
+  border-radius:15px;
+  display:flex;
+  align-items:end;
+  padding:12px;
+  font-weight:800;
+  background:
+    linear-gradient(135deg,#252f52,#141b30);
+  border:1px solid var(--line);
+  overflow:hidden;
+  background-size:cover;
+  background-position:center;
+}
+
+.photo input{
+  display:none;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+  font-size:38px;
+  font-weight:900;
+  color:var(--accent2);
+  margin:10px 0;
+}
+
+/* MUSIC */
+
+.music iframe{
+  width:100%;
+  height:80px;
+  border:0;
+  border-radius:12px;
+}
+
+/* COMPLAINT */
+
+.complaint{
+  display:grid;
+  gap:9px;
+}
+
+.complaint input,
+.complaint textarea{
+  margin:0;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:20px;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:#eef2ff;
+  color:#10172b;
+  padding:12px 18px;
+  border-radius:999px;
+  font-weight:800;
+  transition:.3s;
+  z-index:20;
+}
+
+.toast.show{
+  transform:translateX(-50%) translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+  .wide,
+  .side{
+    grid-column:1/-1;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .members{
+    grid-template-columns:1fr;
+  }
+
+  .expenses{
+    grid-template-columns:1fr;
+  }
+
+  .photo-grid{
+    grid-template-columns:1fr;
+  }
+
+  .fun{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<span class="badge">
+🏠 OFFICIAL HOSTEL HEADQUARTERS
+</span>
+
+<h1>ROOM 03</h1>
+
+<p class="subtitle">
+Home of <b>Ritam, Dipanjan & Sai</b> —
+where sleep is optional, snacks are strategic,
+and “cleaning tomorrow” is a legally binding promise.
+</p>
+
+</header>
+
+
+<!-- ================= NAVIGATION ================= -->
+
+<nav>
+
+<div class="navin">
+
+<button onclick="go('home')">
+🏠 Home
+</button>
+
+<button onclick="go('shop')">
+🛒 Shopping
+</button>
+
+<button onclick="go('vibe')">
+👀 Room Review
+</button>
+
+<button onclick="go('fun')">
+😂 Fun Zone
+</button>
+
+<button onclick="go('extras')">
+✨ Extras
+</button>
+
+<button onclick="go('wall')">
+📝 Wall
+</button>
+
+</div>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main id="home">
+
+
+<!-- HERO -->
+
+<section class="hero2">
+
+<h2 class="glow">
+WELCOME TO ROOM 03 🚪
+</h2>
+
+<p class="subtitle">
+The official digital headquarters of
+Ritam × Dipanjan × Sai.
+
+Enter at your own risk.
+Productivity may disappear.
+</p>
+
+<div class="stats">
+
+<div class="stat">
+<b>3</b>
+<small>Roommates</small>
+</div>
+
+<div class="stat">
+<b>∞</b>
+<small>Arguments</small>
+</div>
+
+<div class="stat">
+<b>24/7</b>
+<small>Snack Hunger</small>
+</div>
+
+<div class="stat">
+<b id="statClean">23%</b>
+<small>Cleanliness</small>
+</div>
+
+</div>
+
+</section>
+
+
+<div class="grid" style="margin-top:16px">
+
+
+<!-- ROOM COUNCIL -->
+
+<section class="card wide">
+
+<h2>
+👑 The Room Council
+</h2>
+
+<p class="muted">
+Three legends. One room. Questionable decisions.
+</p>
+
+<div class="members">
+
+<div class="member">
+
+<div class="avatar">
+😎
+</div>
+
+<div class="name">
+Ritam
+</div>
+
+<div class="role">
+Chief of Operations
+</div>
+
+</div>
+
+
+<div class="member">
+
+<div class="avatar">
+🧠
+</div>
+
+<div class="name">
+Dipanjan
+</div>
+
+<div class="role">
+Minister of Random Ideas
+</div>
+
+</div>
+
+
+<div class="member">
+
+<div class="avatar">
+🔥
+</div>
+
+<div class="name">
+Sai
+</div>
+
+<div class="role">
+Snack & Chaos Department
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CLEANLINESS -->
+
+<section class="card side">
+
+<h2>
+🧹 Room Cleanliness
+</h2>
+
+<div class="score" id="score">
+23%
+</div>
+
+<div class="meter">
+<span id="meter"></span>
+</div>
+
+<p class="muted">
+Scientific estimate.
+Don't ask for the methodology.
+</p>
+
+<button onclick="cleanRoom()">
+✨ Pretend to clean
+</button>
+
+</section>
+
+
+<!-- SHOPPING -->
+
+<section class="card wide" id="shop">
+
+<h2>
+🛒 Shopping List
+</h2>
+
+<p class="muted">
+Check items off as the room slowly becomes civilized.
+</p>
+
+<div class="list" id="list"></div>
+
+<div class="row">
+
+<input
+id="newItem"
+placeholder="Add something..."
+style="
+flex:1;
+background:#0d1427;
+border:1px solid var(--line);
+color:white;
+border-radius:12px;
+padding:12px;
+">
+
+<button onclick="addItem()">
++ Add
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ROOM REVIEW -->
+
+<section class="card side" id="vibe">
+
+<h2>
+👀 My View of the Room
+</h2>
+
+<div class="quote">
+
+“It has everything required for survival:
+beds, chargers, snacks, and three people
+who swear they’ll clean it after this one last thing.”
+
+</div>
+
+<p class="muted">
+
+Overall rating:
+<b>9/10</b> for friendship,
+
+<b>4/10</b> for housekeeping,
+
+<b>11/10</b> for nonsense.
+
+</p>
+
+</section>
+
+
+<!-- FUN -->
+
+<section class="card full" id="fun">
+
+<h2>
+😂 Things You Should Do
+</h2>
+
+<p class="muted">
+Press a button. Accept the consequences.
+</p>
+
+<div class="fun">
+
+<button onclick="randomChallenge()">
+
+<span class="emoji">
+🎲
+</span>
+
+Random Challenge
+
+</button>
+
+
+<button onclick="roast()">
+
+<span class="emoji">
+🔥
+</span>
+
+Roast the Room
+
+</button>
+
+
+<button onclick="mission()">
+
+<span class="emoji">
+🕵️
+</span>
+
+Secret Mission
+
+</button>
+
+
+<button onclick="sleepPolice()">
+
+<span class="emoji">
+🚨
+</span>
+
+Call the Sleep Police
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ROOM WALL -->
+
+<section class="card full" id="wall">
+
+<h2>
+📝 Room Wall
+</h2>
+
+<p class="muted">
+Write the next legendary message.
+It stays in this browser.
+</p>
+
+<textarea
+id="note"
+placeholder="Example: Whoever ate my chips owes me ₹50."
+></textarea>
+
+<div class="row">
+
+<button onclick="saveNote()">
+📌 Pin to wall
+</button>
+
+<button onclick="clearNote()">
+🗑️ Clear
+</button>
+
+</div>
+
+<p
+id="saved"
+class="quote"
+style="display:none;margin-bottom:0">
+</p>
+
+</section>
+
+</div>
+
+
+<!-- ================= EXTRAS ================= -->
+
+<section class="grid" id="extras" style="margin-top:16px">
+
+
+<!-- LEADERBOARD -->
+
+<section class="card wide">
+
+<h2>
+🏆 Roommate Leaderboard
+</h2>
+
+<p class="muted">
+Completely scientific.
+Definitely not biased.
+</p>
+
+<div class="leader">
+
+<div class="person">
+
+<b>Ritam</b>
+
+<div>
+
+<div class="bar">
+<span style="width:92%"></span>
+</div>
+
+<small class="muted">
+92 — Main Character Energy
+</small>
+
+</div>
+
+<b>🥇</b>
+
+</div>
+
+
+<div class="person">
+
+<b>Dipanjan</b>
+
+<div>
+
+<div class="bar">
+<span style="width:84%"></span>
+</div>
+
+<small class="muted">
+84 — Random Idea Power
+</small>
+
+</div>
+
+<b>🥈</b>
+
+</div>
+
+
+<div class="person">
+
+<b>Sai</b>
+
+<div>
+
+<div class="bar">
+<span style="width:79%"></span>
+</div>
+
+<small class="muted">
+79 — Snack Department
+</small>
+
+</div>
+
+<b>🥉</b>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COUNTDOWN -->
+
+<section class="card side">
+
+<h2>
+⏳ Exam Countdown
+</h2>
+
+<p class="muted">
+Enter the exam date below.
+</p>
+
+<input
+id="examDate"
+type="datetime-local"
+style="
+width:100%;
+background:#0d1427;
+color:white;
+border:1px solid var(--line);
+border-radius:10px;
+padding:10px;
+">
+
+<div class="countdown" id="countdown">
+—
+</div>
+
+<button onclick="startCountdown()">
+Start Countdown
+</button>
+
+</section>
+
+
+<!-- EXPENSE SPLITTER -->
+
+<section class="card wide">
+
+<h2>
+💸 Hostel Expense Splitter
+</h2>
+
+<p class="muted">
+Quickly calculate who owes whom.
+</p>
+
+<div class="expenses">
+
+<div class="expense-box">
+
+<b>
+Total amount
+</b>
+
+<input
+id="amount"
+type="number"
+placeholder="₹ 0">
+
+</div>
+
+
+<div class="expense-box">
+
+<b>
+Paid by
+</b>
+
+<select id="payer">
+
+<option>
+Ritam
+</option>
+
+<option>
+Dipanjan
+</option>
+
+<option>
+Sai
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button
+onclick="splitExpense()"
+style="margin-top:10px;background:var(--accent)">
+
+Calculate split
+
+</button>
+
+<p
+id="splitResult"
+class="quote"
+style="margin-bottom:0;display:none">
+
+</p>
+
+</section>
+
+
+<!-- MUSIC -->
+
+<section class="card side">
+
+<h2>
+🎵 Room Vibes
+</h2>
+
+<p class="muted">
+Paste a music embed URL.
+</p>
+
+<div class="music">
+
+<iframe
+src="about:blank"
+id="musicFrame">
+</iframe>
+
+</div>
+
+<input
+id="musicUrl"
+placeholder="Paste embed URL"
+style="
+width:100%;
+margin-top:8px;
+background:#0d1427;
+color:white;
+border:1px solid var(--line);
+border-radius:10px;
+padding:10px;
+">
+
+<button
+onclick="setMusic()"
+style="margin-top:8px">
+
+▶️ Play
+
+</button>
+
+</section>
+
+
+<!-- PHOTO WALL -->
+
+<section class="card full">
+
+<h2>
+📸 Room Photo Wall
+</h2>
+
+<p class="muted">
+Add local room photos.
+They stay in this browser.
+</p>
+
+<div class="photo-grid">
+
+<label class="photo">
+
+📷 Choose Photo 1
+
+<input
+type="file"
+accept="image/*"
+onchange="previewPhoto(event,0)">
+
+</label>
+
+
+<label class="photo">
+
+📷 Choose Photo 2
+
+<input
+type="file"
+accept="image/*"
+onchange="previewPhoto(event,1)">
+
+</label>
+
+
+<label class="photo">
+
+📷 Choose Photo 3
+
+<input
+type="file"
+accept="image/*"
+onchange="previewPhoto(event,2)">
+
+</label>
+
+</div>
+
+</section>
+
+
+<!-- COMPLAINT BOX -->
+
+<section class="card full">
+
+<h2>
+📢 Complaint Box
+</h2>
+
+<div class="complaint">
+
+<input
+id="complaintName"
+placeholder="Your name">
+
+<textarea
+id="complaintText"
+placeholder="Example: Someone finished my biscuits without permission.">
+</textarea>
+
+<button
+onclick="submitComplaint()"
+style="background:var(--danger)">
+
+🚨 Submit Complaint
+
+</button>
+
+<p
+id="complaintResult"
+class="quote"
+style="display:none;margin-bottom:0">
+</p>
+
+</div>
+
+</section>
+
+</section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+Made for Room 03 • Ritam × Dipanjan × Sai
+
+<br>
+
+Powered by Maggi, Wi-Fi & questionable decisions.
+
+</footer>
+
+
+<!-- TOAST -->
+
+<div
+class="toast"
+id="toast">
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* ================= SHOPPING LIST ================= */
+
+const defaultItems = [
+  'Maggi 🍜',
+  'Eggs 🥚',
+  'Milk 🥛',
+  'Biscuits 🍪',
+  'Cold drinks 🥤',
+  'Tissues 🧻',
+  'Detergent 🧼',
+  'Instant coffee ☕',
+  'Chips 🥔'
+];
+
+let items =
+JSON.parse(
+localStorage.getItem('roomItems') || 'null'
+)
+||
+defaultItems.map(
+x => ({
+name:x,
+done:false
+})
+);
+
+
+function render(){
+
+document.getElementById('list').innerHTML =
+items.map(
+(x,i) => `
+
+<label class="item ${x.done?'done':''}">
+
+<input
+type="checkbox"
+${x.done?'checked':''}
+onchange="toggle(${i})">
+
+${x.name}
+
+</label>
+
+`
+).join('');
+
+}
+
+
+function toggle(i){
+
+items[i].done =
+!items[i].done;
+
+localStorage.setItem(
+'roomItems',
+JSON.stringify(items)
+);
+
+render();
+
+}
+
+
+function addItem(){
+
+let x =
+document
+.getElementById('newItem')
+.value
+.trim();
+
+if(!x){
+return;
+}
+
+items.push({
+name:x,
+done:false
+});
+
+document
+.getElementById('newItem')
+.value='';
+
+localStorage.setItem(
+'roomItems',
+JSON.stringify(items)
+);
+
+render();
+
+toast(
+'Added to the sacred shopping list 🛒'
+);
+
+}
+
+
+/* ================= NAVIGATION ================= */
+
+function go(id){
+
+document
+.getElementById(id)
+.scrollIntoView({
+behavior:'smooth'
+});
+
+}
+
+
+/* ================= TOAST ================= */
+
+function toast(t){
+
+let e =
+document.getElementById('toast');
+
+e.textContent=t;
+
+e.classList.add('show');
+
+setTimeout(
+() =>
+e.classList.remove('show'),
+2200
+);
+
+}
+
+
+/* ================= CLEAN ROOM ================= */
+
+function cleanRoom(){
+
+let s =
+23 +
+Math.floor(
+Math.random()*30
+);
+
+document
+.getElementById('score')
+.textContent =
+s+'%';
+
+document
+.getElementById('meter')
+.style.width =
+s+'%';
+
+document
+.getElementById('statClean')
+.textContent =
+s+'%';
+
+if(s>40){
+
+toast(
+'BREAKING NEWS: Room improved! ✨'
+);
+
+}
+else{
+
+toast(
+'Nice try. The room remains undefeated. 😭'
+);
+
+}
+
+}
+
+
+/* ================= RANDOM CHALLENGE ================= */
+
+function randomChallenge(){
+
+let a = [
+
+'Everyone has 60 seconds to find the most useless object in the room.',
+
+'Make Maggi without arguing about who gets the last bite.',
+
+'Everyone puts their phone down for 15 minutes. Impossible mode.',
+
+'Do a dramatic movie trailer for your hostel room.',
+
+'Whoever laughs first during a serious conversation buys snacks.'
+
+];
+
+toast(
+a[
+Math.floor(
+Math.random()*a.length
+)
+]
+);
+
+}
+
+
+/* ================= ROAST ================= */
+
+function roast(){
+
+let a = [
+
+'The room has two states: “messy” and “we just cleaned.”',
+
+'Your dust has achieved permanent residency.',
+
+'I have seen storage rooms with better interior design.',
+
+'At least the Wi-Fi cannot smell the room.'
+
+];
+
+toast(
+a[
+Math.floor(
+Math.random()*a.length
+)
+]
+);
+
+}
+
+
+/* ================= SECRET MISSION ================= */
+
+function mission(){
+
+let a = [
+
+'Secret Mission: hide a tiny note for someone to discover tomorrow.',
+
+'Secret Mission: compliment a roommate without explaining why.',
+
+'Secret Mission: organize ONE thing and tell nobody.',
+
+'Secret Mission: acquire snacks without saying the word “snacks.”'
+
+];
+
+toast(
+a[
+Math.floor(
+Math.random()*a.length
+)
+]
+);
+
+}
+
+
+/* ================= SLEEP POLICE ================= */
+
+function sleepPolice(){
+
+toast(
+'🚨 SLEEP POLICE: Everyone in bed. Case dismissed in 7 minutes.'
+);
+
+}
+
+
+/* ================= ROOM WALL ================= */
+
+function saveNote(){
+
+let n =
+document
+.getElementById('note')
+.value
+.trim();
+
+if(!n){
+return;
+}
+
+localStorage.setItem(
+'roomNote',
+n
+);
+
+showNote(n);
+
+toast(
+'Pinned to the Room Wall 📌'
+);
+
+}
+
+
+function showNote(n){
+
+let e =
+document.getElementById('saved');
+
+e.textContent =
+'📌 '+n;
+
+e.style.display =
+'block';
+
+}
+
+
+function clearNote(){
+
+localStorage.removeItem(
+'roomNote'
+);
+
+document
+.getElementById('saved')
+.style.display =
+'none';
+
+document
+.getElementById('note')
+.value='';
+
+}
+
+
+/* ================= EXAM COUNTDOWN ================= */
+
+let countdownTimer;
+
+
+function startCountdown(){
+
+clearInterval(
+countdownTimer
+);
+
+const raw =
+document
+.getElementById('examDate')
+.value;
+
+if(!raw){
+
+toast(
+'Choose an exam date first 📚'
+);
+
+return;
+
+}
+
+const target =
+new Date(raw).getTime();
+
+
+countdownTimer =
+setInterval(
+
+() => {
+
+const diff =
+target-Date.now();
+
+if(diff<=0){
+
+document
+.getElementById('countdown')
+.textContent =
+'IT’S TIME 😭';
+
+clearInterval(
+countdownTimer
+);
+
+return;
+
+}
+
+
+const d =
+Math.floor(
+diff/86400000
+);
+
+const h =
+Math.floor(
+diff%86400000/3600000
+);
+
+const m =
+Math.floor(
+diff%3600000/60000
+);
+
+const s =
+Math.floor(
+diff%60000/1000
+);
+
+
+document
+.getElementById('countdown')
+.textContent =
+`${d}d ${h}h ${m}m ${s}s`;
+
+},
+
+1000
+
+);
+
+}
+
+
+/* ================= EXPENSE SPLITTER ================= */
+
+function splitExpense(){
+
+const amount =
+Number(
+document
+.getElementById('amount')
+.value
+);
+
+const payer =
+document
+.getElementById('payer')
+.value;
+
+
+if(!amount || amount<0){
+
+toast(
+'Enter a valid amount 💸'
+);
+
+return;
+
+}
+
+
+const each =
+(amount/3).toFixed(2);
+
+
+const result =
+document
+.getElementById('splitResult');
+
+
+result.style.display =
+'block';
+
+
+if(payer === 'Ritam'){
+
+result.textContent =
+`₹${each} each. Ritam paid the full amount, so Dipanjan and Sai owe ₹${each} each.`;
+
+}
+
+else if(payer === 'Dipanjan'){
+
+result.textContent =
+`₹${each} each. Dipanjan paid the full amount, so Ritam and Sai owe ₹${each} each.`;
+
+}
+
+else{
+
+result.textContent =
+`₹${each} each. Sai paid the full amount, so Ritam and Dipanjan owe ₹${each} each.`;
+
+}
+
+}
+
+
+/* ================= MUSIC ================= */
+
+function setMusic(){
+
+const u =
+document
+.getElementById('musicUrl')
+.value
+.trim();
+
+if(!u){
+
+toast(
+'Paste an embed URL first 🎵'
+);
+
+return;
+
+}
+
+document
+.getElementById('musicFrame')
+.src=u;
+
+toast(
+'Room soundtrack loaded 🎶'
+);
+
+}
+
+
+/* ================= PHOTO WALL ================= */
+
+function previewPhoto(
+event,
+index
+){
+
+const file =
+event
+.target
+.files[0];
+
+if(!file){
+return;
+}
+
+
+const reader =
+new FileReader();
+
+
+reader.onload =
+e => {
+
+const label =
+document
+.querySelectorAll('.photo')
+[index];
+
+
+label.style.backgroundImage =
+`url("${e.target.result}")`;
+
+label.style.backgroundSize =
+'cover';
+
+label.style.backgroundPosition =
+'center';
+
+label.textContent =
+'📸 Room memory';
+
+};
+
+
+reader.readAsDataURL(
+file
+);
+
+}
+
+
+/* ================= COMPLAINT BOX ================= */
+
+function submitComplaint(){
+
+const name =
+document
+.getElementById('complaintName')
+.value
+.trim()
+||
+'Anonymous Roommate';
+
+
+const text =
+document
+.getElementById('complaintText')
+.value
+.trim();
+
+
+if(!text){
+
+toast(
+'Complaint box is empty. Democracy has failed.'
+);
+
+return;
+
+}
+
+
+const r =
+document
+.getElementById('complaintResult');
+
+
+r.style.display =
+'block';
+
+
+r.textContent =
+`🚨 Complaint received from ${name}: "${text}" — The Room Council will ignore it shortly.`;
+
+
+document
+.getElementById('complaintText')
+.value='';
+
+}
+
+
+/* ================= LOAD SAVED DATA ================= */
+
+render();
+
+
+let saved =
+localStorage.getItem(
+'roomNote'
+);
+
+
+if(saved){
+
+showNote(saved);
+
+}
+
+</script>
+
+</body>
+</html>
